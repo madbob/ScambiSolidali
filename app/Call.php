@@ -28,8 +28,9 @@ class Call extends Model
     {
         if ($this->status == 'archived') {
             $donations = $this->donations;
-            if ($donations->isEmpty())
+            if ($donations->isEmpty()) {
                 return null;
+            }
 
             $donation = $donations->first();
             return $donation->imageUrl(1);

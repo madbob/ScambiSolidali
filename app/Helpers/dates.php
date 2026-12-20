@@ -1,10 +1,20 @@
 <?php
 
-function printableDate($date)
+function printableDate($date, $format = 'full')
 {
     if ($date) {
         $fmt = new \IntlDateFormatter('it_IT', NULL, NULL);
-        $fmt->setPattern('dd MMMM yyyy');
+
+        switch($format) {
+            case 'full':
+                $fmt->setPattern('dd MMMM yyyy');
+                break;
+
+            case 'short':
+                $fmt->setPattern('dd/MM/yyyy');
+                break;
+        }
+
         return ucwords($fmt->format(new DateTime($date)));
     }
     else {

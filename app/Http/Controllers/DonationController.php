@@ -452,8 +452,11 @@ class DonationController extends Controller
 
     public function getArchive(Request $request)
     {
-        $data['search'] = '';
-        $data['status'] = '';
+        $data = [
+            'search' => '',
+            'status' => '',
+            'receiver' => 0,
+        ];
 
         $query = Donation::with(['receivers', 'user'])->orderBy('created_at', 'desc');
 
@@ -466,13 +469,26 @@ class DonationController extends Controller
             $data['search'] = $search;
         }
 
+        $receiver = $request->input('receiver', 0);
+        if ($receiver != 0) {
+            $query->whereHas('receivers', function($query) use ($receiver) {
+                $query->whereIn('donation_receiver.operator_id', function ($sub) use ($receiver) {
+                    $sub->select('user_id')
+                        ->from('institute_user')
+                        ->where('institute_user.institute_id', $receiver);
+                });
+            });
+
+            $data['receiver'] = $receiver;
+        }
+
         $status = $request->input('status');
         if (!empty($status)) {
             $query->where('status', '=', $status);
             $data['status'] = $status;
         }
 
-        $data['donations'] = $query->paginate(50);
+        $data['donations'] = $query->paginate(50)->withQueryString();
 
         return view('donation.archive', $data);
     }

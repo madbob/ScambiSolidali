@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -12,22 +13,22 @@ class Donation extends Model
 {
     public function user(): BelongsTo
     {
-        return $this->belongsTo('App\User');
+        return $this->belongsTo(User::class);
     }
 
     public function category(): BelongsTo
     {
-        return $this->belongsTo('App\Category');
+        return $this->belongsTo(Category::class);
     }
 
     public function receivers(): BelongsToMany
     {
-        return $this->belongsToMany('App\Receiver')->orderBy('donation_receiver.updated_at', 'desc')->withPivot(['id', 'receiver_id', 'donation_id', 'operator_id', 'updated_at', 'notes', 'status']);
+        return $this->belongsToMany(Receiver::class)->orderBy('donation_receiver.updated_at', 'desc')->withPivot(['id', 'receiver_id', 'donation_id', 'operator_id', 'updated_at', 'notes', 'status']);
     }
 
     public function call(): BelongsTo
     {
-        return $this->belongsTo('App\Call');
+        return $this->belongsTo(Call::class);
     }
 
     public function baseImagePath()
@@ -61,6 +62,22 @@ class Donation extends Model
             $base_path = $this->baseImagePath();
             return Storage::disk('images')->url($base_path . $index);
         }
+    }
+
+    public function receivingInstitutes()
+    {
+        $ret = new Collection();
+
+        foreach($this->receivers as $receiver) {
+            $operator = User::with('institutes')->find($receiver->pivot->operator_id);
+            if ($operator) {
+                foreach($operator->institutes as $institute) {
+                    $ret->push($institute);
+                }
+            }
+        }
+
+        return $ret;
     }
 
     public function getHumanAreaAttribute()
