@@ -73,6 +73,6 @@
 
         <p>Il progetto non sostiene le spese di smontaggio e montaggio.</p>
         <p>Chiediamo al donatore di far trovare i mobili smontati e a chi riceve di provvedere al montaggio.</p>
-        <p>Nel caso di impossibilità a provvedere allo smontaggio e al montaggio potrete contattarci e potremo darvi indicazioni per richiedere un preventivo.</p>
+        <p>Per trasporto/montaggio/smontaggio potete richiedere un preventivo a Michele Marino: tel <a href="tel:3483587147">3483587147</a>.</p>
     </div>
 </div>
