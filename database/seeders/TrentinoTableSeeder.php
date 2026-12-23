@@ -59,7 +59,7 @@ class TrentinoTableSeeder extends Seeder
             'instance_city' => 'Trentino',
             'explicit_zones' => 'true',
             'other_instance_cities' => '[]',
-            'powered_by' => 'Ass. Agenzia per lo sviluppo locale di San Salvario ONLUS',
+            'powered_by' => 'Ass. Agenzia per lo sviluppo locale di San Salvario ETS',
             'owner_address' => 'via Morgari 14, 10125, Torino',
             'video_link' => 'https://www.youtube-nocookie.com/embed/39SihdTfEQc?rel=0&amp;controls=0&amp;showinfo=0',
             'players_map_coordinates' => '11.1255, 46.0651',

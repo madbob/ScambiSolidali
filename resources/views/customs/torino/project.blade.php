@@ -60,7 +60,7 @@
                 Un progetto di
             </p>
             <p>
-                Ass. Agenzia per lo sviluppo locale di San Salvario ONLUS
+                Ass. Agenzia per lo sviluppo locale di San Salvario ETS
             </p>
             <p class="intro">
                 Partner
