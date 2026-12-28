@@ -66,7 +66,7 @@
             <li>l’Ente accreditato provvede al ritiro e alla consegna del bene</li>
             <li>il beneficiario provvede in modo autonomo al ritiro del bene previ accordi tra donatore e l’Ente accreditato</li>
             <li>il beneficiario o l’Ente accreditato sono in grado di sostenere la spesa di trasporto e possono chiedere un preventivo a un fornitore di loro fiducia oppure contattarci via mail per richiedere indicazioni in merito</li>
-            <li>nel caso di impossibilità ad effettuare il trasporto da parte dell’Ente accreditato o in caso di gravi difficoltà economiche del beneficiario, il progetto celocelo può valutare se in grado di contribuire a sostenere parte delle spese del trasporto richiesto, l’operatore dovrà richiedere il trasporto quando assegna il bene tramite il sito e compilare il form con i dati</li>
+            <li>nel caso di impossibilità ad effettuare il trasporto da parte dell’Ente accreditato o in caso di gravi difficoltà economiche del beneficiario, il progetto celocelo può valutare se in grado di contribuire a sostenere parte delle spese del trasporto richiesto, l’operatore dovrà richiedere il trasporto inviando una email a segreteria@agenzia.sansalvario.org</li>
         </ul>
 
         <h4>Smontaggio</h4>
